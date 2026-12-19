@@ -84,6 +84,7 @@
               <n-button type="primary" :loading="recordActionLoading" @click="toggleRecording">
                 {{ isRecording ? "停止录制" : "开始录制" }}
               </n-button>
+              <n-button @click="watchLive">观看直播</n-button>
               <n-button type="warning" @click="goToHistory()">录制历史</n-button>
               <n-button @click="openRecorderSetting">直播间设置</n-button>
               <n-button :loading="loading" @click="handleQuery">刷新</n-button>
@@ -99,7 +100,6 @@
               <h2>当前录制</h2>
             </div>
             <div class="recording-actions">
-              <n-button size="small" @click="watchLive">观看直播</n-button>
               <n-button
                 v-if="
                   result.recorderInfo?.recordHandle?.recorderType === 'bililive' ||
