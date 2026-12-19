@@ -50,6 +50,7 @@
             <n-icon v-if="item.living" size="20" title="直播中" class="icon-live">
               <Live24Regular />
             </n-icon>
+            <slot name="watchLive" :item="item"></slot>
             <n-icon v-if="!item.disableAutoCheck" size="20" title="自动录制" class="icon-muted">
               <AccessTime24Regular />
             </n-icon>

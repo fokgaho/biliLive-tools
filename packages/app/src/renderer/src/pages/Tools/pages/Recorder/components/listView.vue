@@ -124,8 +124,9 @@
             style="cursor: pointer; color: var(--color-primary); margin-right: 4px"
             @click="emit('startRecord', item.id)"
             v-else
-            >开始</span
+          >开始</span
           >
+          <slot name="watchLive" :item="item"></slot>
 
           <n-popover placement="right-start" trigger="hover">
             <template #trigger>

@@ -102,13 +102,6 @@
             <div class="section" @click="edit(item.id)">直播间设置</div>
             <div class="section" @click="refresh(item.id)">刷新直播间信息</div>
             <div
-              v-if="item.living"
-              class="section"
-              @click="open(item.id, item.owner || item.remarks)"
-            >
-              观看直播
-            </div>
-            <div
               class="section"
               @click="openSavePath(item.id, item.recordHandle?.savePath)"
               @mousedown.middle.prevent
@@ -122,6 +115,11 @@
             <div class="section" @click="viewHistory(item)" style="display: none">录制历史</div>
             <div class="section section-danger" @click="remove(item.id)">删除房间</div>
           </div>
+        </template>
+        <template #watchLive="{ item }">
+          <n-button v-if="item.living" size="small" @click="open(item.id, item.owner || item.remarks)">
+            观看直播
+          </n-button>
         </template>
       </component>
       <div
