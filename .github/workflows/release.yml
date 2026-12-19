@@ -15,7 +15,8 @@ jobs:
 
     strategy:
       matrix:
-        os: [windows-2022, ubuntu-22.04, macos-15]
+        # 仅构建 Windows 安装包；ubuntu/macos 因 install:bin 缺少对应平台二进制会失败，故不参与
+        os: [windows-2022]
 
     steps:
       - name: Check out Git repository
