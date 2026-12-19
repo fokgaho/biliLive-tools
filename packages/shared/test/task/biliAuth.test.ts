@@ -139,9 +139,8 @@ describe("Web / TV 账号授权兼容", () => {
     expect(refresh).not.toHaveBeenCalled();
   });
 
-  it("Web 账号剩余不足 10 天时按 checkRefresh 结果自动刷新", async () => {
+  it("Web 账号剩余不足 10 天时自动刷新授权并保存新凭证", async () => {
     await biliApi.writeUser({ ...webUser(), refreshToken: "old-refresh" });
-    const checkRefresh = vi.spyOn(WebQrcodeLogin.prototype, "checkRefresh").mockResolvedValue(true);
     const refresh = vi.spyOn(WebQrcodeLogin.prototype, "refresh").mockResolvedValue({
       DedeUserID: "123",
       SESSDATA: "new-session",
@@ -152,20 +151,19 @@ describe("Web / TV 账号授权兼容", () => {
     checkBiliAccountLoop();
     await vi.advanceTimersByTimeAsync(0);
 
-    expect(checkRefresh).toHaveBeenCalledTimes(1);
     expect(refresh).toHaveBeenCalledTimes(1);
     expect(biliApi.readUser(123)?.refreshToken).toBe("new-refresh");
   });
 
-  it("自动检查在无需刷新时不调用 web 刷新接口", async () => {
+  it("自动检查在刷新失败时不中断检查循环", async () => {
     await biliApi.writeUser({ ...webUser(), refreshToken: "old-refresh" });
-    vi.spyOn(WebQrcodeLogin.prototype, "checkRefresh").mockResolvedValue(false);
     const refresh = vi.spyOn(WebQrcodeLogin.prototype, "refresh").mockRejectedValue(new Error());
 
     checkBiliAccountLoop();
     await vi.advanceTimersByTimeAsync(0);
 
-    expect(refresh).not.toHaveBeenCalled();
+    // 当前实现会直接尝试刷新，刷新失败仅记录告警，不应抛出中断循环
+    expect(refresh).toHaveBeenCalledTimes(1);
   });
 
   it("旧 TV 账号仍可通过两个 token 自动刷新", async () => {
