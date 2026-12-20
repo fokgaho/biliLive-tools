@@ -119,6 +119,7 @@
             <n-button
               v-if="item.state === 'recording'"
               size="small"
+              type="error"
               @click="emit('stopRecord', item.id)"
               >停止</n-button
             >
@@ -203,7 +204,7 @@ const stateMap = {
   white-space: nowrap;
 }
 .recording {
-  color: skyblue;
+  color: #ff4d4f;
 }
 .error,
 .title-blocked {
