@@ -123,11 +123,13 @@
               @click="emit('stopRecord', item.id)"
               >停止</n-button
             >
-            <n-button v-else size="small" @click="emit('startRecord', item.id)">开始</n-button>
+            <n-button v-else size="small" class="btn-start" @click="emit('startRecord', item.id)"
+              >开始</n-button
+            >
 
             <n-popover placement="right-start" trigger="hover">
               <template #trigger>
-                <n-button size="small">操作</n-button>
+                <n-button size="small" class="btn-ops">操作</n-button>
               </template>
               <slot name="action" :item="item"></slot>
             </n-popover>
@@ -202,6 +204,27 @@ const stateMap = {
   align-items: center;
   gap: 10px;
   white-space: nowrap;
+}
+.btn-ops {
+  --n-text-color: #999 !important;
+  --n-border: 1px solid #999 !important;
+  --n-text-color-hover: skyblue !important;
+  --n-border-hover: 1px solid skyblue !important;
+  --n-color-hover: transparent !important;
+  --n-text-color-pressed: skyblue !important;
+  --n-border-pressed: 1px solid skyblue !important;
+  --n-color-pressed: transparent !important;
+  --n-text-color-focus: skyblue !important;
+  --n-border-focus: 1px solid skyblue !important;
+  --n-color-focus: transparent !important;
+}
+.btn-start {
+  --n-text-color-hover: #ff4d4f !important;
+  --n-border-hover: 1px solid #ff4d4f !important;
+  --n-color-hover: transparent !important;
+  --n-text-color-pressed: #ff4d4f !important;
+  --n-border-pressed: 1px solid #ff4d4f !important;
+  --n-color-pressed: transparent !important;
 }
 .recording {
   color: #ff4d4f;

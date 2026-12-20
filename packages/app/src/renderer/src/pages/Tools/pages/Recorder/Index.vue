@@ -117,7 +117,12 @@
           </div>
         </template>
         <template #watchLive="{ item }">
-          <n-button v-if="item.living" size="small" @click="open(item.id, item.owner || item.remarks)">
+          <n-button
+            v-if="item.living"
+            size="small"
+            class="btn-watch-live"
+            @click="open(item.id, item.owner || item.remarks)"
+          >
             观看直播
           </n-button>
         </template>
@@ -854,5 +859,17 @@ const handleActionClick = (key?: string | number) => {
   display: flex;
   gap: 8px;
   align-items: center;
+}
+.btn-watch-live {
+  --n-text-color: skyblue !important;
+  --n-border: 1px solid skyblue !important;
+  --n-text-color-hover: #fff !important;
+  --n-color-hover: skyblue !important;
+  --n-border-hover: 1px solid skyblue !important;  --n-text-color-pressed: #fff !important;
+  --n-color-pressed: skyblue !important;
+  --n-border-pressed: 1px solid skyblue !important;
+  --n-text-color-focus: #fff !important;
+  --n-color-focus: skyblue !important;
+  --n-border-focus: 1px solid skyblue !important;
 }
 </style>
