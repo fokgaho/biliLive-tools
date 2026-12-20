@@ -115,6 +115,7 @@
         </td>
         <td v-if="isColumnVisible('actions')">
           <div class="actions-cell">
+            <slot name="watchLive" :item="item"></slot>
             <n-button
               v-if="item.state === 'recording'"
               size="small"
@@ -122,7 +123,6 @@
               >停止</n-button
             >
             <n-button v-else size="small" @click="emit('startRecord', item.id)">开始</n-button>
-            <slot name="watchLive" :item="item"></slot>
 
             <n-popover placement="right-start" trigger="hover">
               <template #trigger>
