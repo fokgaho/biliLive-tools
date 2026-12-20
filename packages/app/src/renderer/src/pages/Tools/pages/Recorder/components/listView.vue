@@ -114,26 +114,23 @@
           }}
         </td>
         <td v-if="isColumnVisible('actions')">
-          <span
-            style="cursor: pointer; color: var(--color-error); margin-right: 4px"
-            v-if="item.state === 'recording'"
-            @click="emit('stopRecord', item.id)"
-            >停止</span
-          >
-          <span
-            style="cursor: pointer; color: var(--color-primary); margin-right: 4px"
-            @click="emit('startRecord', item.id)"
-            v-else
-          >开始</span
-          >
-          <slot name="watchLive" :item="item"></slot>
+          <div class="actions-cell">
+            <n-button
+              v-if="item.state === 'recording'"
+              size="small"
+              @click="emit('stopRecord', item.id)"
+              >停止</n-button
+            >
+            <n-button v-else size="small" @click="emit('startRecord', item.id)">开始</n-button>
+            <slot name="watchLive" :item="item"></slot>
 
-          <n-popover placement="right-start" trigger="hover">
-            <template #trigger>
-              <span style="cursor: pointer; color: skyblue">操作</span>
-            </template>
-            <slot name="action" :item="item"></slot>
-          </n-popover>
+            <n-popover placement="right-start" trigger="hover">
+              <template #trigger>
+                <n-button size="small">操作</n-button>
+              </template>
+              <slot name="action" :item="item"></slot>
+            </n-popover>
+          </div>
         </td>
       </tr>
     </tbody>
@@ -198,6 +195,12 @@ const stateMap = {
 .link {
   text-decoration: none;
   color: inherit;
+}
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
 }
 .recording {
   color: skyblue;
