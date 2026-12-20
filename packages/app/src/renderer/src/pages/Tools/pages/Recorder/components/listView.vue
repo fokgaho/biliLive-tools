@@ -123,7 +123,7 @@
               @click="emit('stopRecord', item.id)"
               >停止</n-button
             >
-            <n-button v-else size="small" class="btn-start" @click="emit('startRecord', item.id)"
+            <n-button v-else size="small" class="btn-ops" @click="emit('startRecord', item.id)"
               >开始</n-button
             >
 
@@ -217,14 +217,6 @@ const stateMap = {
   --n-text-color-focus: skyblue !important;
   --n-border-focus: 1px solid skyblue !important;
   --n-color-focus: transparent !important;
-}
-.btn-start {
-  --n-text-color-hover: #ff4d4f !important;
-  --n-border-hover: 1px solid #ff4d4f !important;
-  --n-color-hover: transparent !important;
-  --n-text-color-pressed: #ff4d4f !important;
-  --n-border-pressed: 1px solid #ff4d4f !important;
-  --n-color-pressed: transparent !important;
 }
 .recording {
   color: #ff4d4f;
