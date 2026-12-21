@@ -126,6 +126,11 @@
             播放录制
           </n-button>
         </template>
+        <template #openFolder="{ item }">
+          <n-button size="small" class="btn-ops" @click="openSavePath(item.id, item.recordHandle?.savePath)">
+            文件夹
+          </n-button>
+        </template>
         <template #watchLive="{ item }">
           <n-button
             v-if="item.living"
@@ -892,14 +897,15 @@ const handleActionClick = (key?: string | number) => {
 }
 .btn-watch-live {
   --n-text-color: skyblue !important;
-  --n-border: 1px solid skyblue !important;
+  --n-border-color: skyblue !important;
   --n-text-color-hover: #fff !important;
   --n-color-hover: skyblue !important;
-  --n-border-hover: 1px solid skyblue !important;  --n-text-color-pressed: #fff !important;
+  --n-border-color-hover: skyblue !important;
+  --n-text-color-pressed: #fff !important;
   --n-color-pressed: skyblue !important;
-  --n-border-pressed: 1px solid skyblue !important;
+  --n-border-color-pressed: skyblue !important;
   --n-text-color-focus: #fff !important;
   --n-color-focus: skyblue !important;
-  --n-border-focus: 1px solid skyblue !important;
+  --n-border-color-hover-focus: skyblue !important;
 }
 </style>
