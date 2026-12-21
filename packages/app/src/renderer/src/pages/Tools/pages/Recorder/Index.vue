@@ -906,6 +906,19 @@ const handleActionClick = (key?: string | number) => {
   --n-border-color-pressed: skyblue !important;
   --n-text-color-focus: #fff !important;
   --n-color-focus: skyblue !important;
-  --n-border-color-hover-focus: skyblue !important;
+  --n-border-color-focus: skyblue !important;
+}
+.btn-ops {
+  --n-text-color: #999 !important;
+  --n-border-color: #999 !important;
+  --n-text-color-hover: skyblue !important;
+  --n-border-color-hover: skyblue !important;
+  --n-color-hover: transparent !important;
+  --n-text-color-pressed: skyblue !important;
+  --n-border-color-pressed: skyblue !important;
+  --n-color-pressed: transparent !important;
+  --n-text-color-focus: skyblue !important;
+  --n-border-color-focus: skyblue !important;
+  --n-color-focus: transparent !important;
 }
 </style>
