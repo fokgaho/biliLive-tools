@@ -116,6 +116,7 @@
         <td v-if="isColumnVisible('actions')">
           <div class="actions-cell">
             <slot name="watchLive" :item="item"></slot>
+            <slot name="playRecording" :item="item"></slot>
             <n-button
               v-if="item.state === 'recording'"
               size="small"

@@ -116,6 +116,16 @@
             <div class="section section-danger" @click="remove(item.id)">删除房间</div>
           </div>
         </template>
+        <template #playRecording="{ item }">
+          <n-button
+            v-if="item.state === 'recording' && item.recordHandle?.savePath"
+            size="small"
+            class="btn-ops"
+            @click="playRecording(item)"
+          >
+            播放录制
+          </n-button>
+        </template>
         <template #watchLive="{ item }">
           <n-button
             v-if="item.living"
@@ -703,6 +713,26 @@ const openSavePath = async (id: string, recordingPath?: string, newTab = false) 
   } catch (error: any) {
     notice.error({
       title: error?.message,
+    });
+  }
+};
+
+/**
+ * 使用系统默认本地播放器播放当前正在录制的文件
+ * @param item 录制房间信息
+ */
+const playRecording = async (item: any) => {
+  const videoFilePath = item.recordHandle?.savePath;
+  if (!videoFilePath) return;
+  try {
+    if (window.isWeb) {
+      notice.warning({ title: "请在桌面端使用该功能" });
+      return;
+    }
+    await window.api.openPath(videoFilePath);
+  } catch (error: any) {
+    notice.error({
+      title: error?.message || "播放失败",
     });
   }
 };
