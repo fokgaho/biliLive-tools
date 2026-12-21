@@ -209,15 +209,18 @@ const stateMap = {
 }
 .btn-ops {
   --n-text-color: #999 !important;
-  --n-border-color: #999 !important;
+  --n-border: 1px solid #999 !important;
   --n-text-color-hover: skyblue !important;
   --n-border-color-hover: skyblue !important;
+  --n-border-hover: 1px solid skyblue !important;
   --n-color-hover: transparent !important;
   --n-text-color-pressed: skyblue !important;
   --n-border-color-pressed: skyblue !important;
+  --n-border-pressed: 1px solid skyblue !important;
   --n-color-pressed: transparent !important;
   --n-text-color-focus: skyblue !important;
   --n-border-color-focus: skyblue !important;
+  --n-border-focus: 1px solid skyblue !important;
   --n-color-focus: transparent !important;
 }
 .recording {
