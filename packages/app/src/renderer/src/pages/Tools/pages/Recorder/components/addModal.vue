@@ -146,7 +146,7 @@
                   max="24"
                   step="1"
                   placeholder="0"
-                  style="width: 110px"
+                  style="width: 180px"
                 >
                   <template #suffix>小时</template>
                 </n-input-number>
@@ -158,7 +158,7 @@
                   max="60"
                   step="1"
                   placeholder="0"
-                  style="width: 110px"
+                  style="width: 180px"
                 >
                   <template #suffix>分钟</template>
                 </n-input-number>
