@@ -408,7 +408,7 @@ export async function createRecorderManager(appConfig: AppConfig) {
     }
   };
 
-  manager.on("RecorderRemoved", ({ recorder }) => {
+  manager.on("RecorderRemoved", (recorder) => {
     clearMaxRecordTimer(recorder.id);
   });
 
