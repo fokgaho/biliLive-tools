@@ -183,6 +183,15 @@ async function downloadBaseBinary() {
 }
 
 async function downloadBin() {
+  // 上游 renmu123 的二进制 release 已随仓库归档失效，Windows x64 改用本仓库 bin-deps 兜底包
+  if (process.platform === "win32" && process.arch === "x64") {
+    const url =
+      "https://github.com/fokgaho/biliLive-tools/releases/download/bin-deps/bin.zip";
+    console.log(`下载 ${url}`);
+    await downloadFile(url, ".");
+    await unzip("bin.zip", "packages/app/resources/bin");
+    return;
+  }
   await downloadBaseBinary();
   await downloadMesio();
   await downloadBililiveRecorder();
