@@ -111,18 +111,22 @@
             <div class="flex items-center gap-2">
               <n-input-number
                 v-model:value="maxRecordHour"
+                :show-button="false"
                 min="0"
                 max="24"
                 step="1"
+                placeholder="0"
                 style="width: 110px"
               >
                 <template #suffix>小时</template>
               </n-input-number>
               <n-input-number
                 v-model:value="maxRecordMinute"
+                :show-button="false"
                 min="0"
                 max="60"
                 step="1"
+                placeholder="0"
                 style="width: 110px"
               >
                 <template #suffix>分钟</template>

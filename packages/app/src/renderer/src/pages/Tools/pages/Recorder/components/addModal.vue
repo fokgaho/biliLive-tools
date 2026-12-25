@@ -141,20 +141,24 @@
                 <n-input-number
                   v-model:value="maxRecordHour"
                   :disabled="globalFieldsObj.maxRecordDuration"
+                  :show-button="false"
                   min="0"
                   max="24"
                   step="1"
-                  style="width: 100px"
+                  placeholder="0"
+                  style="width: 110px"
                 >
                   <template #suffix>小时</template>
                 </n-input-number>
                 <n-input-number
                   v-model:value="maxRecordMinute"
                   :disabled="globalFieldsObj.maxRecordDuration"
+                  :show-button="false"
                   min="0"
                   max="60"
                   step="1"
-                  style="width: 100px"
+                  placeholder="0"
+                  style="width: 110px"
                 >
                   <template #suffix>分钟</template>
                 </n-input-number>
