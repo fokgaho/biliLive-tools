@@ -44,6 +44,7 @@ export function defaultToJSON<E extends AnyObject>(
       "sourcePriorities",
       "extra",
       "segment",
+      "maxRecordDuration",
       "saveSCDanma",
       "saveCover",
       "convert2Mp4",

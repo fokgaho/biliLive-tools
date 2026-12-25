@@ -495,6 +495,10 @@ export const textInfo = {
       tip: "检查任务完成后的等待时间",
       placeholder: "默认从全局继承",
     },
+    maxRecordDuration: {
+      text: "最大录制时长",
+      tip: "单次录制达到此时长后自动停止，停止后本场直播不会再自动重录（可手动点「开始录制」恢复，恢复后仍按此时长计时）。0 小时 0 分钟表示不限制",
+    },
   },
   bili: {
     uid: {

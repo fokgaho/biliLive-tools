@@ -398,6 +398,20 @@ export async function createRecorderManager(appConfig: AppConfig) {
   const managerOptions = await buildManagerOptions(config);
   const manager = createManager(managerOptions);
 
+  // 最大录制时长定时器：到点自动停止本场录制（本场不再自动重录，可手动恢复）
+  const maxRecordTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  const clearMaxRecordTimer = (id: string) => {
+    const timer = maxRecordTimers.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      maxRecordTimers.delete(id);
+    }
+  };
+
+  manager.on("RecorderRemoved", ({ recorder }) => {
+    clearMaxRecordTimer(recorder.id);
+  });
+
   manager.on("RecorderDebugLog", ({ recorder, ...log }) => {
     if (log.type !== "ffmpeg") {
       logger.info(`recorder: ${log.text}`);
@@ -425,8 +439,21 @@ export async function createRecorderManager(appConfig: AppConfig) {
       ...getRecorderExternalBase(recorder),
       time: new Date(timestamp).toISOString(),
     });
+
+    // 最大录制时长：到点自动停止本场录制（stopRecord 会临时 ban 本场 liveId，本场不再自动重录）
+    clearMaxRecordTimer(recorder.id);
+    const maxRecordDuration = recorderConfig.get(recorder.id)?.maxRecordDuration ?? 0;
+    if (maxRecordDuration > 0) {
+      const timer = setTimeout(() => {
+        maxRecordTimers.delete(recorder.id);
+        logger.info(`达到最大录制时长 ${maxRecordDuration} 分钟，自动停止录制：${recorder.id}`);
+        void manager.stopRecord(recorder.id);
+      }, maxRecordDuration * 60 * 1000);
+      maxRecordTimers.set(recorder.id, timer);
+    }
   });
   manager.on("RecordStop", ({ recorder }) => {
+    clearMaxRecordTimer(recorder.id);
     logger.info("Manager stop", recorder);
     void sendRecorderExternalEvent("record_end", {
       ...getRecorderExternalBase(recorder),

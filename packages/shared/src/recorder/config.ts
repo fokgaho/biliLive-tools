@@ -242,6 +242,7 @@ export default class RecorderConfig {
       saveCover: getValue("saveCover") ?? false,
       convert2Mp4: getValue("convert2Mp4") ?? false,
       segment: getValue("segment") ?? 90,
+      maxRecordDuration: getValue("maxRecordDuration") ?? 0,
       uid: uid,
       qualityRetry: getValue("qualityRetry") ?? 0,
       videoFormat: getValue("videoFormat") ?? "auto",

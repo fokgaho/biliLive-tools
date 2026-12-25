@@ -108,6 +108,7 @@ export type UpdateRecorderArgs = Pick<
   | "saveSCDanma"
   | "saveDanmaStats2DB"
   | "segment"
+  | "maxRecordDuration"
   | "sendToWebhook"
   | "uid"
   | "saveCover"

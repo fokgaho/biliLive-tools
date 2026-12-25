@@ -34,6 +34,8 @@ export interface RecorderCreateOpts<E extends AnyObject = UnknownObject> {
   source?: string;
   // 该项为用户配置，指定录制的片段时长，单位为秒，如果设置了此项，将按此时长切片录制
   segment?: string;
+  /** 最大录制时长，单位为分钟，0 表示不限制；达到后自动停止录制 */
+  maxRecordDuration?: number;
   // 保存礼物弹幕
   saveGiftDanma?: boolean;
   // 保存高能弹幕
@@ -115,6 +117,7 @@ export type SerializedRecorder<E extends AnyObject> = PickRequired<RecorderCreat
     | "sourcePriorities"
     | "extra"
     | "segment"
+    | "maxRecordDuration"
     | "saveSCDanma"
     | "saveCover"
     | "convert2Mp4"

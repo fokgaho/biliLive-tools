@@ -101,6 +101,34 @@
             </template>
             <n-input v-model:value="config.recorder.segment" placeholder="请输入分段参数" />
           </n-form-item>
+          <n-form-item>
+            <template #label>
+              <Tip
+                :text="textInfo.common.maxRecordDuration.text"
+                :tip="textInfo.common.maxRecordDuration.tip"
+              ></Tip>
+            </template>
+            <div class="flex items-center gap-2">
+              <n-input-number
+                v-model:value="maxRecordHour"
+                min="0"
+                max="24"
+                step="1"
+                style="width: 110px"
+              >
+                <template #suffix>小时</template>
+              </n-input-number>
+              <n-input-number
+                v-model:value="maxRecordMinute"
+                min="0"
+                max="60"
+                step="1"
+                style="width: 110px"
+              >
+                <template #suffix>分钟</template>
+              </n-input-number>
+            </div>
+          </n-form-item>
 
           <n-form-item>
             <template #label>
@@ -859,6 +887,22 @@ const emit = defineEmits<{
 const { isMobile } = useBreakpoints();
 const labelWidth = computed(() => {
   return isMobile.value ? "90px" : "145px";
+});
+
+// 最大录制时长：小时/分钟输入与总分钟数（maxRecordDuration）互转
+const maxRecordHour = computed({
+  get: () => Math.floor((config.value.recorder.maxRecordDuration ?? 0) / 60),
+  set: (hour) => {
+    const minute = (config.value.recorder.maxRecordDuration ?? 0) % 60;
+    config.value.recorder.maxRecordDuration = (hour ?? 0) * 60 + minute;
+  },
+});
+const maxRecordMinute = computed({
+  get: () => (config.value.recorder.maxRecordDuration ?? 0) % 60,
+  set: (minute) => {
+    const hour = Math.floor((config.value.recorder.maxRecordDuration ?? 0) / 60);
+    config.value.recorder.maxRecordDuration = hour * 60 + (minute ?? 0);
+  },
 });
 
 const { userList } = storeToRefs(useUserInfoStore());

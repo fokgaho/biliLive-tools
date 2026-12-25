@@ -62,6 +62,7 @@ export const recorderNoGlobalFollowFields: Array<
   "saveSCDanma",
   "saveDanmaStats2DB",
   "segment",
+  "maxRecordDuration",
   "uid",
   "saveCover",
   "convert2Mp4",
@@ -486,6 +487,8 @@ export interface GlobalRecorder {
   useServerTimestamp: boolean;
   /**分段时长，单位分钟 */
   segment?: string;
+  /** 最大录制时长，单位分钟，0 表示不限制；达到后自动停止本场录制且本场不再自动重录 */
+  maxRecordDuration?: number;
   /** 账号 */
   uid?: number;
   /** 保存封面 */
@@ -557,6 +560,8 @@ export interface Recorder {
   saveSCDanma?: boolean;
   /**分段时长，单位分钟 */
   segment?: string;
+  /** 最大录制时长，单位分钟，0 表示不限制；达到后自动停止本场录制且本场不再自动重录 */
+  maxRecordDuration?: number;
   /** 账号 */
   uid?: number | string;
   /** 保存封面 */
